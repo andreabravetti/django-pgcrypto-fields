@@ -24,20 +24,20 @@ DIFF_PRIVATE_PGP_KEY_PATH = os.path.abspath(
 )
 
 diff_keys = dj_database_url.config(
-    default='postgres://localhost/pgcrypto_fields_diff'
+    default='postgres://postgres:postgres@localhost/pgcrypto_fields_diff'
 )
 
 # Cannot chain onto the config() call due to error
 diff_keys.update({
-    'PUBLIC_PGP_KEY': open(DIFF_PUBLIC_PGP_KEY_PATH, 'r').read(),
-    'PRIVATE_PGP_KEY': open(DIFF_PRIVATE_PGP_KEY_PATH, 'r').read(),
+    'PUBLIC_PGP_KEY_ARMORED_FILE': "/tmp/public_diff.key",
+    'PRIVATE_PGP_KEY_ARMORED_FILE': "/tmp/private_diff.key",
     'PGCRYPTO_KEY': 'djangorocks',
 })
 
 settings.configure(
     DATABASES={
         'default': dj_database_url.config(
-            default='postgres://localhost/pgcrypto_fields'
+            default='postgres://postgres:postgres@localhost/pgcrypto_fields'
         ),
         'diff_keys': diff_keys,
     },
@@ -48,8 +48,10 @@ settings.configure(
     ),
     DATABASE_ROUTERS=('dbrouters.TestRouter',),
     MIDDLEWARE_CLASSES=(),
-    PUBLIC_PGP_KEY=open(PUBLIC_PGP_KEY_PATH, 'r').read(),
-    PRIVATE_PGP_KEY=open(PRIVATE_PGP_KEY_PATH, 'r').read(),
+    #PUBLIC_PGP_KEY=open(PUBLIC_PGP_KEY_PATH, 'r').read(),
+    #PRIVATE_PGP_KEY=open(PRIVATE_PGP_KEY_PATH, 'r').read(),
+    PUBLIC_PGP_KEY_ARMORED_FILE="/tmp/public.key",
+    PRIVATE_PGP_KEY_ARMORED_FILE="/tmp/private.key",
     PGCRYPTO_KEY='ultrasecret',
     DEBUG=True,
 )
